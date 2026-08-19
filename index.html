@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description"
+    content="Portfólio de Business Intelligence e Data Analytics de Kelvin Miguel. Projetos desenvolvidos com Power BI, SQL, Python, Pandas, DAX e Tableau.">
+
+  <title>Kelvin Miguel | BI & Data Analytics</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f7fb;
+      color: #27313d;
+      line-height: 1.6;
+    }
+
+    /* ======================================================
+       CABEÇALHO
+    ====================================================== */
+
+    header {
+      background: linear-gradient(135deg, #0b1f33, #005a9e);
+      color: white;
+      padding: 70px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+    }
+
+    header h2 {
+      margin: 10px 0 0;
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: #d9ecff;
+    }
+
+    header p {
+      max-width: 850px;
+      margin: 22px auto 0;
+      font-size: 1.05rem;
+      opacity: 0.95;
+    }
+
+    /* ======================================================
+       NAVEGAÇÃO
+    ====================================================== */
+
+    nav {
+      background: white;
+      padding: 15px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #005a9e;
+      font-weight: bold;
+      margin: 0 15px;
+    }
+
+    nav a:hover {
+      color: #0078d7;
+    }
+
+    /* ======================================================
+       CONTEÚDO
+    ====================================================== */
+
+    section {
+      max-width: 1250px;
+      margin: auto;
+      padding: 55px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+      color: #005a9e;
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: #66717d;
+      margin-top: 0;
+    }
+
+    /* ======================================================
+       SOBRE
+    ====================================================== */
+
+    .about {
+      background: white;
+      border-radius: 16px;
+      padding: 35px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 25px;
+    }
+
+    .skill {
+      background: #e9f4ff;
+      color: #005a9e;
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    /* ======================================================
+       PROJETOS
+    ====================================================== */
+
+    .report {
+      background: white;
+      margin-bottom: 55px;
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .report h3 {
+      color: #005a9e;
+      margin-top: 0;
+      margin-bottom: 8px;
+      font-size: 1.65rem;
+    }
+
+    .report p {
+      color: #4d5966;
+    }
+
+    .project-meta {
+      margin: 20px 0;
+    }
+
+    .technologies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 15px 0 20px;
+    }
+
+    .technology {
+      background: #eef2f7;
+      color: #364152;
+      padding: 6px 12px;
+      border-radius: 18px;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      background: #0078d7;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      background: #005a9e;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #26384a;
+    }
+
+    .btn-secondary:hover {
+      background: #162637;
+    }
+
+    iframe,
+    .tableauViz {
+      width: 100% !important;
+      height: 620px;
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.13);
+      margin-top: 15px;
+    }
+
+    /* ======================================================
+       RODAPÉ
+    ====================================================== */
+
+    footer {
+      background: #0b1f33;
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 50px;
+    }
+
+    footer p {
+      margin: 5px;
+    }
+
+    footer a {
+      color: #8dc9ff;
+      text-decoration: none;
+    }
+
+    /* ======================================================
+       RESPONSIVIDADE
+    ====================================================== */
+
+    @media (max-width: 768px) {
+
+      header {
+        padding: 50px 18px;
+      }
+
+      nav {
+        position: static;
+      }
+
+      nav a {
+        display: inline-block;
+        margin: 6px 8px;
+      }
+
+      .report {
+        padding: 20px;
+      }
+
+      iframe,
+      .tableauViz {
+        height: 460px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ======================================================
+       CABEÇALHO
+  ====================================================== -->
+
+  <header id="inicio">
+
+    <h1>Kelvin Miguel</h1>
+
+    <h2>Business Intelligence | Data Analytics</h2>
+
+    <p>
+      Portfólio de projetos desenvolvidos com Power BI, SQL, Python,
+      Pandas, DAX, Power Query e Tableau, aplicados a diferentes áreas
+      de negócio.
+    </p>
+
+  </header>
+
+
+  <!-- ======================================================
+       MENU
+  ====================================================== -->
+
+  <nav>
+    <a href="#sobre">Sobre</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#contato">Contato</a>
+  </nav>
+
+
+  <!-- ======================================================
+       SOBRE
+  ====================================================== -->
+
+  <section id="sobre">
+
+    <div class="section-title">
+
+      <h2>Sobre mim</h2>
+
+      <p>
+        Business Intelligence, análise de dados e automação.
+      </p>
+
+    </div>
+
+    <div class="about">
+
+<p>
+  Sou profissional de <strong>Business Intelligence e Análise de Dados</strong>,
+  com experiência no desenvolvimento de dashboards, construção de indicadores,
+  automação de processos e transformação de dados em informações para apoio à tomada de decisão.
+</p>
+
+<p>
+  Trabalho com <strong>Power BI, SQL, Python, Pandas, DAX, Power Query,
+  Excel e Power Automate</strong>, atuando no tratamento, modelagem,
+  validação e visualização de dados.
+</p>
+
+<p>
+  Tenho experiência com dados de diferentes contextos de negócio,
+  incluindo RH, produtos, estoque, produção e indicadores gerenciais.
+  Busco desenvolver soluções de BI com foco em
+  <strong>qualidade dos dados, clareza, automação e geração de insights</strong>.
+</p>
+
+<p>
+  Atualmente sigo aprofundando meus conhecimentos em SQL, Python,
+  modelagem de dados, ETL e arquitetura de dados.
+</p>
+
+      <div class="skills">
+
+        <span class="skill">Power BI</span>
+        <span class="skill">SQL</span>
+        <span class="skill">Python</span>
+        <span class="skill">Pandas</span>
+        <span class="skill">DAX</span>
+        <span class="skill">Power Query</span>
+        <span class="skill">ETL</span>
+        <span class="skill">SQL Server</span>
+        <span class="skill">Data Quality</span>
+        <span class="skill">Data Analytics</span>
+        <span class="skill">Tableau</span>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ======================================================
+       PROJETOS
+  ====================================================== -->
+
+  <section id="projetos">
+
+    <div class="section-title">
+
+      <h2>Projetos</h2>
+
+      <p>
+        Dashboards e soluções de Business Intelligence aplicados
+        a diferentes contextos de negócio.
+      </p>
+
+    </div>
+
+
+    <!-- ======================================================
+         PEOPLE ANALYTICS END-TO-END
+    ====================================================== -->
+
+    <div class="report">
+
+      <h3>📊 People Analytics | Python + SQL + Power BI</h3>
+
+      <p>
+        Projeto end-to-end de Business Intelligence desenvolvido para
+        transformar uma base transacional de funcionários em indicadores
+        de People Analytics.
+      </p>
+
+      <p>
+        O fluxo contempla tratamento e validação dos dados utilizando
+        <strong>Python e Pandas</strong>, carga e consultas no
+        <strong>SQL Server</strong> e criação de uma camada analítica
+        consumida pelo <strong>Power BI</strong>.
+      </p>
+
+      <p>
+        O dashboard apresenta indicadores de Headcount, admissões,
+        desligamentos, Turnover, evolução mensal, tempo de casa,
+        análise por unidade e ranking de gestores.
+      </p>
+
+      <div class="technologies">
+
+        <span class="technology">Python</span>
+        <span class="technology">Pandas</span>
+        <span class="technology">SQL Server</span>
+        <span class="technology">SQL</span>
+        <span class="technology">Power BI</span>
+        <span class="technology">DAX</span>
+        <span class="technology">ETL</span>
+        <span class="technology">Data Quality</span>
+
+      </div>
+
+      <div class="project-links">
+
+        <a class="btn btn-secondary"
+          href="https://github.com/Kelvin-msbarros/People-Analytics-Dashboard"
+          target="_blank"
+          rel="noopener noreferrer">
+          Ver código no GitHub
+        </a>
+
+        <a class="btn"
+          href="https://app.powerbi.com/view?r=eyJrIjoiNmI0YmRhZGQtYjhiNi00MThjLTlkN2MtMDlmZDRjZDY2NDY5IiwidCI6IjBlNzVkNTM4LWJmM2ItNGI2YS04Yzk1LWJmOGJkMmZhYTc4MCJ9"
+          target="_blank"
+          rel="noopener noreferrer">
+          Abrir no Power BI
+        </a>
+
+      </div>
+
+      <iframe
+        title="Dashboard People Analytics"
+        loading="lazy"
+        src="https://app.powerbi.com/view?r=eyJrIjoiNmI0YmRhZGQtYjhiNi00MThjLTlkN2MtMDlmZDRjZDY2NDY5IiwidCI6IjBlNzVkNTM4LWJmM2ItNGI2YS04Yzk1LWJmOGJkMmZhYTc4MCJ9"
+        allowfullscreen>
+      </iframe>
+
+    </div>
+
+
+    <!-- ======================================================
+         PRODUTOS
+    ====================================================== -->
+
+    <div class="report">
+
+      <h3>📦 Análise de Produtos | SQL + Power BI</h3>
+
+      <p>
+        Projeto de Business Intelligence voltado à análise de desempenho
+        comercial e produtos utilizando dados estruturados em banco SQL.
+      </p>
+
+      <p>
+        O dashboard apresenta indicadores como faturamento por categoria,
+        quantidade vendida, faturamento por estado e ticket médio,
+        permitindo analisar o desempenho comercial em diferentes
+        dimensões do negócio.
+      </p>
+
+      <p>
+        As consultas e preparação dos dados foram realizadas em
+        <strong>SQL</strong>, enquanto o Power BI foi utilizado para
+        modelagem, criação das métricas e visualização dos resultados.
+      </p>
+
+      <div class="technologies">
+
+        <span class="technology">SQL</span>
+        <span class="technology">SQL Server</span>
+        <span class="technology">Power BI</span>
+        <span class="technology">DAX</span>
+        <span class="technology">Power Query</span>
+        <span class="technology">Data Analytics</span>
+
+      </div>
+
+      <div class="project-links">
+
+        <a class="btn btn-secondary"
+          href="https://github.com/Kelvin-msbarros/Dashboard-de-Produtos"
+          target="_blank"
+          rel="noopener noreferrer">
+          Ver código no GitHub
+        </a>
+
+        <a class="btn"
+          href="https://app.powerbi.com/view?r=eyJrIjoiNTE4ZjJlZmEtZWUxMy00Y2YwLWJkYzEtMTc4MTkzNDJjNTYxIiwidCI6IjBlNzVkNTM4LWJmM2ItNGI2YS04Yzk1LWJmOGJkMmZhYTc4MCJ9"
+          target="_blank"
+          rel="noopener noreferrer">
+          Abrir no Power BI
+        </a>
+
+      </div>
+
+      <iframe
+        title="Dashboard de Produtos"
+        loading="lazy"
+        src="https://app.powerbi.com/view?r=eyJrIjoiNTE4ZjJlZmEtZWUxMy00Y2YwLWJkYzEtMTc4MTkzNDJjNTYxIiwidCI6IjBlNzVkNTM4LWJmM2ItNGI2YS04Yzk1LWJmOGJkMmZhYTc4MCJ9"
+        allowfullscreen>
+      </iframe>
+
+    </div>
+
+
+    <!-- ======================================================
+         ESTOQUE
+    ====================================================== -->
+
+    <div class="report">
+
+      <h3>📦 Dashboard de Estoque</h3>
+
+      <p>
+        Dashboard para acompanhamento da gestão de estoque, analisando
+        indicadores como ruptura, giro, valor em estoque, fornecedor,
+        SKU, área de armazenagem e classificação ABC.
+      </p>
+
+      <div class="technologies">
+        <span class="technology">Power BI</span>
+        <span class="technology">DAX</span>
+        <span class="technology">Power Query</span>
+        <span class="technology">KPIs</span>
+      </div>
+
+      <iframe
+        title="Relatório de Estoque"
+        loading="lazy"
+        src="https://app.powerbi.com/view?r=eyJrIjoiYWEzMDE0YjUtNmY0YS00MzkwLTg5OTAtZTlkZGYwNGI1MmU2IiwidCI6IjBlNzVkNTM4LWJmM2ItNGI2YS04Yzk1LWJmOGJkMmZhYTc4MCJ9"
+        allowfullscreen>
+      </iframe>
+
+    </div>
+
+
+    <!-- ======================================================
+         RH
+    ====================================================== -->
+
+    <div class="report">
+
+      <h3>👥 Dashboard de Recursos Humanos</h3>
+
+      <p>
+        Dashboard de análise de pessoas com indicadores relacionados
+        ao perfil dos colaboradores, faixas salariais, turnover,
+        admissões, estrutura organizacional, faixa etária e senioridade.
+      </p>
+
+      <div class="technologies">
+        <span class="technology">Power BI</span>
+        <span class="technology">DAX</span>
+        <span class="technology">People Analytics</span>
+        <span class="technology">Data Visualization</span>
+      </div>
+
+      <iframe
+        title="Dashboard de Recursos Humanos"
+        loading="lazy"
+        src="https://app.powerbi.com/view?r=eyJrIjoiNDM4Y2U3YWUtZDQxYi00MTg3LWE2MmUtZTc4ODFmY2JhNDBjIiwidCI6IjBlNzVkNTM4LWJmM2ItNGI2YS04Yzk1LWJmOGJkMmZhYTc4MCJ9"
+        allowfullscreen>
+      </iframe>
+
+    </div>
+
+
+    <!-- ======================================================
+         PRODUÇÃO
+    ====================================================== -->
+
+    <div class="report">
+
+      <h3>🏭 Dashboard de Produção</h3>
+
+      <p>
+        Torre de controle de produção com acompanhamento de
+        <strong>OEE (Overall Equipment Effectiveness)</strong>,
+        disponibilidade, performance, qualidade, rejeições
+        e ocorrências produtivas.
+      </p>
+
+      <div class="technologies">
+        <span class="technology">Power BI</span>
+        <span class="technology">OEE</span>
+        <span class="technology">KPIs Industriais</span>
+        <span class="technology">DAX</span>
+      </div>
+
+      <iframe
+        title="Dashboard de Produção"
+        loading="lazy"
+        src="https://app.powerbi.com/view?r=eyJrIjoiZjIzZTFlMjMtNzgzOS00NmMxLWFkNGMtZWY5Y2ZiYzJkYmEzIiwidCI6IjBlNzVkNTM4LWJmM2ItNGI2YS04Yzk1LWJmOGJkMmZhYTc4MCJ9"
+        allowfullscreen>
+      </iframe>
+
+    </div>
+
+
+    <!-- ======================================================
+         LG
+    ====================================================== -->
+
+    <div class="report">
+
+      <h3>📺 Análise de Preços | LG</h3>
+
+      <p>
+        Dashboard desenvolvido para análise da moda de preços,
+        sua representatividade e evolução ao longo do tempo,
+        apoiando análises estratégicas relacionadas a Marketing
+        e posicionamento de produtos.
+      </p>
+
+      <div class="technologies">
+        <span class="technology">Power BI</span>
+        <span class="technology">DAX</span>
+        <span class="technology">Análise de Preços</span>
+      </div>
+
+      <iframe
+        title="Dashboard LG"
+        loading="lazy"
+        src="https://app.powerbi.com/view?r=eyJrIjoiZGRmZmNhNmQtZGZmOC00NmYzLTk1ZjAtNGJmMzUzNWUzYzA5IiwidCI6IjBlNzVkNTM4LWJmM2ItNGI2YS04Yzk1LWJmOGJkMmZhYTc4MCJ9"
+        allowfullscreen>
+      </iframe>
+
+    </div>
+
+
+    <!-- ======================================================
+         TABLEAU FINANCEIRO
+    ====================================================== -->
+
+    <div class="report">
+
+      <h3>💰 Análise Financeira | Tableau</h3>
+
+      <p>
+        Dashboard para análise de resultados comerciais e financeiros
+        por região, possibilitando identificar estados com lucro,
+        prejuízo e diferenças de desempenho.
+      </p>
+
+      <div class="technologies">
+        <span class="technology">Tableau</span>
+        <span class="technology">Data Visualization</span>
+        <span class="technology">Análise Financeira</span>
+      </div>
+
+      <div class="tableauPlaceholder"
+        id="viz-financeiro"
+        style="position: relative">
+
+        <noscript>
+
+          <a href="#">
+
+            <img
+              alt="Situação Financeira"
+              src="https://public.tableau.com/static/images/Au/AulaTableauBsico/RelatoriodeVendas/1.png"
+              style="border: none">
+
+          </a>
+
+        </noscript>
+
+        <object class="tableauViz">
+
+          <param name="host_url"
+            value="https%3A%2F%2Fpublic.tableau.com%2F">
+
+          <param name="name"
+            value="AulaTableauBsico/RelatoriodeVendas">
+
+          <param name="tabs"
+            value="no">
+
+          <param name="toolbar"
+            value="yes">
+
+        </object>
+
+      </div>
+
+    </div>
+
+
+    <!-- ======================================================
+         TABLEAU INVESTIMENTO
+    ====================================================== -->
+
+    <div class="report">
+
+      <h3>📈 Plano de Investimentos | Tableau</h3>
+
+      <p>
+        Dashboard para acompanhamento do desempenho de ativos,
+        alocação de recursos e projeções financeiras, apresentando
+        indicadores relacionados a crescimento, risco e retorno.
+      </p>
+
+      <div class="technologies">
+        <span class="technology">Tableau</span>
+        <span class="technology">Investimentos</span>
+        <span class="technology">Data Visualization</span>
+      </div>
+
+      <div class="tableauPlaceholder"
+        id="viz-investimento"
+        style="position: relative">
+
+        <noscript>
+
+          <a href="#">
+
+            <img
+              alt="Plano de Investimento"
+              src="https://public.tableau.com/static/images/De/Desafio1000/PlanodeInvestimento/1.png"
+              style="border: none">
+
+          </a>
+
+        </noscript>
+
+        <object class="tableauViz">
+
+          <param name="host_url"
+            value="https%3A%2F%2Fpublic.tableau.com%2F">
+
+          <param name="name"
+            value="Desafio1000/PlanodeInvestimento">
+
+          <param name="tabs"
+            value="no">
+
+          <param name="toolbar"
+            value="yes">
+
+        </object>
+
+      </div>
+
+    </div>
+
+
+    <script src="https://public.tableau.com/javascripts/api/viz_v1.js"></script>
+
+  </section>
+
+
+  <!-- ======================================================
+       CONTATO
+  ====================================================== -->
+
+<section id="contato">
+
+  <div class="section-title">
+
+    <h2>Contato</h2>
+
+    <p>
+      Vamos conversar sobre Business Intelligence, Dados e novas oportunidades.
+    </p>
+
+  </div>
+
+  <div class="about" style="text-align:center;">
+
+    <p>
+      Conheça minha trajetória profissional e outros projetos:
+    </p>
+
+    <div class="project-links" style="justify-content:center;">
+
+      <a
+        class="btn"
+        href="https://www.linkedin.com/in/kelvin-miguel-barros-1b43b9258"
+        target="_blank"
+        rel="noopener noreferrer">
+        LinkedIn
+      </a>
+
+      <a
+        class="btn btn-secondary"
+        href="https://github.com/Kelvin-msbarros"
+        target="_blank"
+        rel="noopener noreferrer">
+        GitHub
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+  <!-- ======================================================
+       RODAPÉ
+  ====================================================== -->
+
+  <footer>
+
+    <p>
+      © 2026 Kelvin Miguel
+    </p>
+
+    <p>
+      Business Intelligence | Data Analytics
+    </p>
+
+  </footer>
+
+</body>
+
+</html>
